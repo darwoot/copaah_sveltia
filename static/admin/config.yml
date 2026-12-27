@@ -1,0 +1,168 @@
+# Configuration Sveltia CMS - COPAAH
+# Depot d'experimentation : darwoot/copaah_sveltia (copie de travail de copaah_hugo)
+# Documentation : https://github.com/sveltia/sveltia-cms
+
+backend:
+  name: github
+  repo: darwoot/copaah_sveltia
+  branch: main
+
+site_url: https://darwoot.github.io/copaah_sveltia/
+logo_url: https://darwoot.github.io/copaah_sveltia/android-chrome-192x192.png
+
+# Les images televersees via le CMS sont stockees ici
+media_folder: static/img
+public_folder: /img/
+
+# Toute modification passe par une branche + pull request (validation avant mise en ligne)
+publish_mode: editorial_workflow
+
+locale: fr
+
+collections:
+  # ------------------------------------------------------------------
+  # PAGES DE DOCUMENTATION (journees, retrospectives, groupes de travail, guides)
+  # Chaque page est un dossier content/docs/<nom-de-page>/index.fr.md
+  # ------------------------------------------------------------------
+  - name: docs
+    label: Documentation
+    label_singular: Page de documentation
+    folder: content/docs
+    path: "{{slug}}/index.fr.md"
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [title, weight]
+    summary: "{{title}}"
+    editor:
+      preview: true
+    fields:
+      - label: Titre
+        name: title
+        widget: string
+      - label: Ordre d'affichage
+        name: weight
+        widget: number
+        required: false
+        hint: Nombre entier. Plus petit = plus haut dans les listes.
+      - label: Brouillon (non publie sur le site)
+        name: draft
+        widget: boolean
+        default: true
+      - label: Description (apercu et referencement)
+        name: description
+        widget: string
+        required: false
+      - label: Etiquettes
+        name: tags
+        widget: list
+        required: false
+        hint: "Exemples : journees, regionales, groupes de travail, nouveau"
+      - label: Dossier de ressources adherents (docs.copaah.fr)
+        name: ressourcefolderurl
+        widget: string
+        required: false
+        hint: "Exemple : https://docs.copaah.fr/files/adherents/communs/journees_regionales/"
+      - label: Lien d'edition GitHub (champ editURL)
+        name: editURL
+        widget: string
+        required: false
+      - label: Contenu de la page
+        name: body
+        widget: markdown
+        default: |
+          # **Titre de la page**
+
+          **Lieu et date :**
+          - XXX XXX <br>
+          - XXX XXX
+
+          ---
+
+          {{< lead >}}
+          Paragraphe de presentation
+          {{< /lead >}}
+
+          ---
+
+          La retrospective est en cours de preparation.
+
+          ---
+
+          ## Pour aller plus loin
+
+          {{< alert icon="circle-info" cardColor="#ffcc66" iconColor="#ffffff" textColor="#000000" >}}
+          Acceder aux [ressources documentaires](/docs/ressources) de cette page.
+          {{< /alert >}}
+
+          ---
+        hint: Pour les shortcodes Hugo (lead, alert, pageparam), basculez l'editeur en mode texte brut.
+
+  # ------------------------------------------------------------------
+  # PAGES PRINCIPALES DU SITE (edition du contenu uniquement)
+  # ------------------------------------------------------------------
+  - name: pages
+    label: Pages du site
+    editor:
+      preview: true
+    files:
+      - name: accueil
+        label: Accueil
+        file: content/_index.fr.md
+        fields:
+          - { label: Titre, name: title, widget: string, required: false }
+          - { label: Description (referencement), name: description, widget: string, required: false }
+          - { label: Contenu, name: body, widget: markdown }
+      - name: activites
+        label: Activites
+        file: content/activites/_index.fr.md
+        fields:
+          - { label: Titre, name: title, widget: string }
+          - { label: Ordre d'affichage, name: weight, widget: number, required: false }
+          - { label: Brouillon, name: draft, widget: boolean, default: false }
+          - { label: Description, name: description, widget: string, required: false }
+          - { label: Contenu, name: body, widget: markdown }
+      - name: adhesion
+        label: Adhesion
+        file: content/adhesion/_index.fr.md
+        fields:
+          - { label: Titre, name: title, widget: string }
+          - { label: Ordre d'affichage, name: weight, widget: number, required: false }
+          - { label: Brouillon, name: draft, widget: boolean, default: false }
+          - { label: Description, name: description, widget: string, required: false }
+          - { label: Contenu, name: body, widget: markdown }
+      - name: apropos
+        label: A propos
+        file: content/apropos/_index.fr.md
+        fields:
+          - { label: Titre, name: title, widget: string }
+          - { label: Ordre d'affichage, name: weight, widget: number, required: false }
+          - { label: Brouillon, name: draft, widget: boolean, default: false }
+          - { label: Description, name: description, widget: string, required: false }
+          - { label: Contenu, name: body, widget: markdown }
+      - name: contact
+        label: Contact
+        file: content/contact/_index.fr.md
+        fields:
+          - { label: Titre, name: title, widget: string }
+          - { label: Ordre d'affichage, name: weight, widget: number, required: false }
+          - { label: Brouillon, name: draft, widget: boolean, default: false }
+          - { label: Description, name: description, widget: string, required: false }
+          - { label: Contenu, name: body, widget: markdown }
+      - name: mentionslegales
+        label: Mentions legales
+        file: content/mentionslegales/_index.fr.md
+        fields:
+          - { label: Titre, name: title, widget: string }
+          - { label: Ordre d'affichage, name: weight, widget: number, required: false }
+          - { label: Brouillon, name: draft, widget: boolean, default: false }
+          - { label: Description, name: description, widget: string, required: false }
+          - { label: Contenu, name: body, widget: markdown }
+      - name: docs-accueil
+        label: Rubrique Documentation (page d'accueil)
+        file: content/docs/_index.fr.md
+        fields:
+          - { label: Titre, name: title, widget: string }
+          - { label: Ordre d'affichage, name: weight, widget: number, required: false }
+          - { label: Brouillon, name: draft, widget: boolean, default: false }
+          - { label: Description, name: description, widget: string, required: false }
+          - { label: Contenu, name: body, widget: markdown }

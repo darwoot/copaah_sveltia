@@ -3,7 +3,7 @@
 # https://blowfish.page/docs/getting-started/
 
 theme = "blowfish" # UNCOMMENT THIS LINE
-baseURL = "https://copaah.fr/"
+baseURL = "https://darwoot.github.io/copaah_sveltia/"
 defaultContentLanguage = "fr"
 
 # pluralizeListTitles = "true" # hugo function useful for non-english languages, find out more in  https://gohugo.io/getting-started/configuration/#pluralizelisttitles
@@ -17,7 +17,7 @@ buildFuture = false
 
 enableEmoji = true
 
-# googleAnalytics = "G-XXXXXXXXX"
+# googleAnalytics = "G-XXXXXXXXX"
 
 [pagination]
   pagerSize = 100
@@ -70,7 +70,6 @@ enableEmoji = true
       weight = 10
 
 
-
 # Render only specific parts of the site for faster development. 
 # Note that there are more files are ignored in development/hugo.toml
 #
@@ -85,7 +84,7 @@ enableEmoji = true
       # Alternatively, you can use environment variable
       #   - UNIX: HUGO_DISABLELANGUAGES='it ja zh-cn' npm run example:core
       #   - Windows CMD: set "HUGO_DISABLELANGUAGES=it ja zh-cn" && npm run example:core
-      #   - Windows PowerShell: $env:HUGO_DISABLELANGUAGES="it ja zh-cn"; npm run example:core
+      #   - Windows PowerShell: $env:"HUGO_DISABLELANGUAGES=it ja zh-cn"; npm run example:core
       lang = 'en'
 
 #GitHub Instructions
