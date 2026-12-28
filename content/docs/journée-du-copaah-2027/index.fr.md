@@ -1,7 +1,7 @@
 ---
 title: Journée du Copaah 2027
 weight: 13
-draft: true
+draft: false
 description: Découvrez la rétrospectives des Journées Blablaba
 tags:
   - journée
