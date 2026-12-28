@@ -6,6 +6,7 @@ backend:
   name: github
   repo: darwoot/copaah_sveltia
   branch: main
+  base_url: https://sveltia-cms-auth.benhaim-david.workers.dev
 
 site_url: https://darwoot.github.io/copaah_sveltia/
 logo_url: https://darwoot.github.io/copaah_sveltia/android-chrome-192x192.png
