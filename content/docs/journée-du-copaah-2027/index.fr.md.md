@@ -27,6 +27,8 @@ Et bien et bien et bien ?
 
 Blababababa
 
+![](Gemini_Generated_Image_savl1psavl1psavl.png)
+
 ### Truc machin chouett
 
 ***
@@ -34,6 +36,7 @@ Blababababa
 ***
 
 La retrospective est en cours de preparation.
+
 ***
 
 ## Pour aller plus loin
@@ -43,7 +46,7 @@ Acceder aux [ressources documentaires](/docs/ressources) de cette page.
 {{< /alert >}}
 
 ***
- 
+
 Et voilà le travail les collègues !!
 
 ***
